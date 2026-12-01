@@ -1,6 +1,8 @@
 # InfoCat
 Cat themed Garmin watch face
 
+<img src="screenshot.png" alt="InfoCat running on a Garmin watch" width="500">
+
 ## Resources
 
 ### Drawing Tool
