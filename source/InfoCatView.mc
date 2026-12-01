@@ -145,7 +145,7 @@ class InfoCatView extends WatchUi.WatchFace {
 
     private function drawTime(dc as Dc) as Void {
         var clockTime = System.getClockTime();
-        var hoursText = Lang.format("$1$", [clockTime.hour]);
+        var hoursText = clockTime.hour.format("%02d");
         var minutesText = clockTime.min.format("%02d");
         var timeFont = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => 61});
 
