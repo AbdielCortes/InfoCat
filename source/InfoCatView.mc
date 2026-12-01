@@ -216,23 +216,27 @@ class InfoCatView extends WatchUi.WatchFace {
     }
 
     private function drawDaylightProgress(dc as Dc) as Void {
-        var progress = 0.0;
         var conditions = Weather.getCurrentConditions();
+        // if fetching conditions fails, then don't display anything
+        if ((conditions == null) || (conditions.observationLocationPosition == null)) {
+            return;
+        }
 
-        if ((conditions != null) && (conditions.observationLocationPosition != null)) {
-            var now = Time.now();
-            var location = conditions.observationLocationPosition;
-            var sunrise = Weather.getSunrise(location, now);
-            var sunset = Weather.getSunset(location, now);
+        var now = Time.now();
+        var location = conditions.observationLocationPosition;
+        var sunrise = Weather.getSunrise(location, now);
+        var sunset = Weather.getSunset(location, now);
+        // if fetching sunrise or sunset fails, then don't display anything
+        if ((sunrise == null) || (sunset == null) || (sunset.value() <= sunrise.value())) {
+            return;
+        }
 
-            if ((sunrise != null) && (sunset != null) && (sunset.value() > sunrise.value())) {
-                if (now.value() >= sunset.value()) {
-                    progress = 1.0;
-                } else if (now.value() > sunrise.value()) {
-                    progress = (now.value() - sunrise.value()).toFloat() /
-                        (sunset.value() - sunrise.value()).toFloat();
-                }
-            }
+        var progress = 0.0;
+        if (now.value() >= sunset.value()) {
+            progress = 1.0;
+        } else if (now.value() > sunrise.value()) {
+            progress = (now.value() - sunrise.value()).toFloat() /
+                (sunset.value() - sunrise.value()).toFloat();
         }
 
         var startAngle = 245;
