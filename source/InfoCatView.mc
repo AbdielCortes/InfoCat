@@ -157,7 +157,7 @@ class InfoCatView extends WatchUi.WatchFace {
     private function drawTemperature(dc as Dc) as Void {
         var conditions = Weather.getCurrentConditions();
         var settings = System.getDeviceSettings();
-        var temperatureText = "--";
+        var temperatureText = "";
         
         if ((conditions != null) && (conditions.feelsLikeTemperature != null)) {
             var temperature = conditions.feelsLikeTemperature.toFloat();
