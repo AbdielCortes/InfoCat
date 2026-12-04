@@ -134,7 +134,7 @@ class InfoCatView extends WatchUi.WatchFace {
         var font = Graphics.FONT_XTINY;
         var iconSize = Graphics.getFontHeight(font);
         var textWidth = dc.getTextDimensions(stepsText, font)[0];
-        var iconX = (faceWidth / 2) - (iconSize + textWidth) / 2;
+        var iconX = ((faceWidth - (iconSize + textWidth)) / 2) - (faceWidth * 0.003);
         var textX = iconX + iconSize;
         var y = faceHeight * 0.11;
 
@@ -147,7 +147,7 @@ class InfoCatView extends WatchUi.WatchFace {
         var clockTime = System.getClockTime();
         var hoursText = clockTime.hour.format("%02d");
         var minutesText = clockTime.min.format("%02d");
-        var timeFont = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => 61});
+        var timeFont = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => faceHeight * 0.25});
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
         dc.drawText(faceWidth * 0.3, faceHeight * 0.345, timeFont, hoursText, Graphics.TEXT_JUSTIFY_CENTER);
@@ -169,7 +169,7 @@ class InfoCatView extends WatchUi.WatchFace {
             temperatureText = temperature.format("%.0f") + "°";
         }
 
-        var font = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => 20});
+        var font = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => faceHeight * 0.09});
         var x = faceWidth * 0.51;
         var y = faceHeight * 0.64;
 

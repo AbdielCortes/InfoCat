@@ -1,0 +1,57 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "monkeyc",
+            "request": "launch",
+            "name": "Run App",
+            "stopAtLaunch": false,
+            "device": "${input:targetDevice}"
+        },
+        {
+            "type": "monkeyc",
+            "request": "launch",
+            "name": "Run Tests",
+            "runTests": true,
+            "device": "${input:targetDevice}"
+        },
+        {
+            "type": "monkeyc",
+            "request": "launch",
+            "name": "Run Complication Apps",
+            "stopAtLaunch": false,
+            "complicationSubscriberFolder": "${command:GetComplicationSubscriberFolder}",
+            "complicationPublisherFolder": "${command:GetComplicationPublisherFolder}",
+            "device": "${input:targetDevice}"
+        },
+        {
+            "type": "monkeyc",
+            "request": "launch",
+            "name": "Run Native Pairing",
+            "runNativePairing": true,
+            "stopAtLaunch": false,
+            "device": "${input:targetDevice}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "targetDevice",
+            "type": "pickString",
+            "description": "Target device for Monkey C launch configurations",
+            "options": [
+                "fenix7",
+                "fenix7pro",
+                "fenix7pronowifi",
+                "fenix7s",
+                "fenix7spro",
+                "fenix7x",
+                "fenix7xpro",
+                "fenix7xpronowifi"
+            ],
+            "default": "fenix7spro"
+        }
+    ]
+}
