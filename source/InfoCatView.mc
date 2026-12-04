@@ -134,7 +134,7 @@ class InfoCatView extends WatchUi.WatchFace {
         var font = Graphics.FONT_XTINY;
         var iconSize = Graphics.getFontHeight(font);
         var textWidth = dc.getTextDimensions(stepsText, font)[0];
-        var iconX = (faceWidth / 2) - (iconSize + textWidth) / 2;
+        var iconX = ((faceWidth - (iconSize + textWidth)) / 2) - (faceWidth * 0.003);
         var textX = iconX + iconSize;
         var y = faceHeight * 0.11;
 
