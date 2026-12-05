@@ -19,3 +19,7 @@ Cat themed Garmin watch face
 [Stairs](https://svgowl.com/icons/10496171/stairs) by Gregor Cresnar
 
 [Sun](https://svgowl.com/icons/407540/sun) by Twitter
+
+## License
+
+Original project code is covered by the custom [InfoCat Source Code Evaluation License](LICENSE). The cat artwork is excluded; see the [Cat Artwork Rights Notice](ARTWORK-NOTICE.md). Third-party assets remain subject to their respective rights and licenses.
