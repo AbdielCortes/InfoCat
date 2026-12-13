@@ -49,7 +49,14 @@
                 "fenix7spro",
                 "fenix7x",
                 "fenix7xpro",
-                "fenix7xpronowifi"
+                "fenix7xpronowifi",
+                "venu2",
+                "venu2plus",
+                "venu2s",
+                "venu3",
+                "venu3s",
+                "venu441mm",
+                "venu445mm"
             ],
             "default": "fenix7spro"
         }
