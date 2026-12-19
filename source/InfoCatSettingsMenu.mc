@@ -1,0 +1,57 @@
+import Toybox.Application;
+import Toybox.Lang;
+import Toybox.WatchUi;
+
+class InfoCatSettingsMenu extends WatchUi.Menu2 {
+    function initialize() {
+        Menu2.initialize({:title => Rez.Strings.AppName});
+        addItem(new MenuItem(
+            Rez.Strings.TopLeftData,
+            getToggleLabel("TopLeftData"),
+            "TopLeftData",
+            {}
+        ));
+        addItem(new MenuItem(
+            Rez.Strings.TopMiddleData,
+            getToggleLabel("TopMiddleData"),
+            "TopMiddleData",
+            {}
+        ));
+        addItem(new MenuItem(
+            Rez.Strings.TopRightData,
+            getToggleLabel("TopRightData"),
+            "TopRightData",
+            {}
+        ));
+    }
+
+    private function getToggleLabel(propertyKey as String) {
+        return isEnabled(propertyKey) ? Rez.Strings.On : Rez.Strings.Off;
+    }
+
+    private function isEnabled(propertyKey as String) as Boolean {
+        var setting = Application.Properties.getValue(propertyKey);
+        if ((setting == null) || !(setting instanceof Lang.Boolean)) {
+            return true;
+        }
+
+        return setting as Lang.Boolean;
+    }
+}
+
+class InfoCatSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
+    function initialize() {
+        Menu2InputDelegate.initialize();
+    }
+
+    function onSelect(item) {
+        var propertyKey = item.getId() as String;
+        var setting = Application.Properties.getValue(propertyKey);
+        var enabled = (setting == null) || !(setting instanceof Lang.Boolean) ||
+            (setting as Lang.Boolean);
+        var newValue = !enabled;
+
+        Application.Properties.setValue(propertyKey, newValue);
+        item.setSubLabel(newValue ? Rez.Strings.On : Rez.Strings.Off);
+    }
+}

@@ -1,5 +1,6 @@
 import Toybox.ActivityMonitor;
 import Toybox.Activity;
+import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -46,13 +47,28 @@ class InfoCatView extends WatchUi.WatchFace {
         View.onUpdate(dc);
 
         drawBackground(dc);
-        drawHeartRate(dc);
-        drawFloorsClimbed(dc);
-        drawSteps(dc);
+        if (isFieldEnabled("TopLeftData")) {
+            drawHeartRate(dc);
+        }
+        if (isFieldEnabled("TopRightData")) {
+            drawFloorsClimbed(dc);
+        }
+        if (isFieldEnabled("TopMiddleData")) {
+            drawSteps(dc);
+        }
         drawTime(dc);
         drawTemperature(dc);
         drawDate(dc);
         drawDaylightProgress(dc);
+    }
+
+    private function isFieldEnabled(propertyKey as String) as Boolean {
+        var setting = Application.Properties.getValue(propertyKey);
+        if ((setting == null) || !(setting instanceof Lang.Boolean)) {
+            return true;
+        }
+
+        return setting as Lang.Boolean;
     }
 
     // Called when this View is removed from the screen. Save the
