@@ -29,6 +29,46 @@ Cat themed Garmin watch face
 
 - Progress bar from sunrise to sunset; shows how much daylight you have left
 
+## Supported Devices
+
+- fēnix 7
+- fēnix 7 Pro
+- fēnix 7 Pro Solar Edition (no Wi-Fi)
+- fēnix 7S
+- fēnix 7S Pro
+- fēnix 7X
+- fēnix 7X Pro
+- fēnix 7X Pro Solar Edition (no Wi-Fi)
+- fēnix 8 43 mm
+- fēnix 8 47 mm
+- fēnix 8 Pro 47 mm
+- fēnix 8 Solar 47 mm
+- fēnix 8 Solar 51 mm
+- fēnix 9 43 mm
+- fēnix 9 47 mm
+- fēnix 9 Pro 43 mm
+- fēnix 9 Pro 47 mm
+- fēnix 9 Pro 51 mm
+- fēnix 9 Pro Solar 47 mm
+- fēnix 9 Pro Solar 51 mm
+- fēnix E
+- Forerunner 170
+- Forerunner 170 Music
+- Forerunner 265
+- Forerunner 265S
+- Forerunner 570 42 mm
+- Forerunner 570 47 mm
+- Forerunner 955
+- Forerunner 965
+- Forerunner 970
+- Venu 2
+- Venu 2 Plus
+- Venu 2S
+- Venu 3
+- Venu 3S
+- Venu 4 41 mm
+- Venu 4 45 mm
+
 ## Resources
 
 ### Drawing Tool
