@@ -69,6 +69,12 @@ Cat themed Garmin watch face
 - Venu 4 41 mm
 - Venu 4 45 mm
 
+## Languages
+
+- English
+- Spanish
+- Portuguese
+
 ## Resources
 
 ### Drawing Tool
