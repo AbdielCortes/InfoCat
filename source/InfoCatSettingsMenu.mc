@@ -24,9 +24,9 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
             {}
         ));
         addItem(new MenuItem(
-            Rez.Strings.NoseData,
-            getToggleLabel("NoseData"),
-            "NoseData",
+            Rez.Strings.Temperature,
+            getToggleLabel("Temperature"),
+            "Temperature",
             {}
         ));
         addItem(new MenuItem(
