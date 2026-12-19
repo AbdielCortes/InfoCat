@@ -147,11 +147,22 @@ class InfoCatView extends WatchUi.WatchFace {
         var clockTime = System.getClockTime();
         var hoursText = clockTime.hour.format("%02d");
         var minutesText = clockTime.min.format("%02d");
-        var timeFont = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => faceHeight * 0.25});
+
+        var hourX = faceWidth * 0.3;
+        var minuteX = faceWidth * 0.698;
+        var y = faceHeight * 0.345;
+
+        var font = Graphics.FONT_NUMBER_MEDIUM;
+        if (Toybox.Graphics has :getVectorFont) {
+            var vectorFont = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => faceHeight * 0.25});
+            if (vectorFont != null) {
+                font = vectorFont;
+            }
+        }
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(faceWidth * 0.3, faceHeight * 0.345, timeFont, hoursText, Graphics.TEXT_JUSTIFY_CENTER);
-        dc.drawText(faceWidth * 0.698, faceHeight * 0.345, timeFont, minutesText, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(hourX, y, font, hoursText, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText(minuteX, y, font, minutesText, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
     private function drawTemperature(dc as Dc) as Void {
@@ -169,9 +180,17 @@ class InfoCatView extends WatchUi.WatchFace {
             temperatureText = temperature.format("%.0f") + "°";
         }
 
-        var font = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => faceHeight * 0.09});
         var x = faceWidth * 0.51;
-        var y = faceHeight * 0.64;
+        var y = faceHeight * 0.63;
+
+        var font = Graphics.FONT_TINY;
+        if (Toybox.Graphics has :getVectorFont) {
+            var vectorFont = Graphics.getVectorFont({:face => "RobotoCondensedBold", :size => faceHeight * 0.09});
+            if (vectorFont != null) {
+                font = vectorFont;
+                y = faceHeight * 0.64;
+            }
+        }
 
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, y, font, temperatureText, Graphics.TEXT_JUSTIFY_CENTER);
