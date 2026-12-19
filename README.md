@@ -3,6 +3,32 @@ Cat themed Garmin watch face
 
 <img src="screenshot.png" alt="InfoCat running on a Garmin watch" width="500">
 
+## Data Fields
+
+#### Top
+
+- Heart rate
+- Floors climbed counter
+- Steps counter
+
+#### Eyes
+
+- Left eye = hour
+- Right eye = minutes
+
+#### Nose
+
+- Feels like temperature
+
+#### Tongue
+
+- Day of the week
+- Day of the month
+
+#### Bottom
+
+- Progress bar from sunrise to sunset; shows how much daylight you have left
+
 ## Resources
 
 ### Drawing Tool
