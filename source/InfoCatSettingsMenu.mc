@@ -30,6 +30,12 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
             {}
         ));
         addItem(new MenuItem(
+            Rez.Strings.Date,
+            getToggleLabel("Date"),
+            "Date",
+            {}
+        ));
+        addItem(new MenuItem(
             Rez.Strings.ProgressBar,
             getToggleLabel("ProgressBar"),
             "ProgressBar",

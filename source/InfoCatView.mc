@@ -60,7 +60,9 @@ class InfoCatView extends WatchUi.WatchFace {
         if (isFieldEnabled("NoseData")) {
             drawTemperature(dc);
         }
-        drawDate(dc);
+        if (isFieldEnabled("Date")) {
+            drawDate(dc);
+        }
         if (isFieldEnabled("ProgressBar")) {
             drawDaylightProgress(dc);
         }

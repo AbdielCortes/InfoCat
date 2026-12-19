@@ -5,6 +5,7 @@
     <string id="TopRightData">Dados topo dir.</string>
     <string id="NoseData">Dados nariz</string>
     <string id="ProgressBar">Barra de progresso</string>
+    <string id="Date">Data</string>
     <string id="On">Ativado</string>
     <string id="Off">Desativado</string>
 </strings>
