@@ -1,0 +1,20 @@
+<settings>
+    <setting propertyKey="@Properties.TopLeftData" title="@Strings.TopLeftData">
+        <settingConfig type="boolean" required="true"/>
+    </setting>
+    <setting propertyKey="@Properties.TopMiddleData" title="@Strings.TopMiddleData">
+        <settingConfig type="boolean" required="true"/>
+    </setting>
+    <setting propertyKey="@Properties.TopRightData" title="@Strings.TopRightData">
+        <settingConfig type="boolean" required="true"/>
+    </setting>
+    <setting propertyKey="@Properties.Temperature" title="@Strings.Temperature">
+        <settingConfig type="boolean" required="true"/>
+    </setting>
+    <setting propertyKey="@Properties.ProgressBar" title="@Strings.ProgressBar">
+        <settingConfig type="boolean" required="true"/>
+    </setting>
+    <setting propertyKey="@Properties.Date" title="@Strings.Date">
+        <settingConfig type="boolean" required="true"/>
+    </setting>
+</settings>

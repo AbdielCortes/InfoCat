@@ -16,6 +16,14 @@ class InfoCatApp extends Application.AppBase {
     function onStop(state as Dictionary?) as Void {
     }
 
+    function onSettingsChanged() as Void {
+        WatchUi.requestUpdate();
+    }
+
+    function getSettingsView() {
+        return [new InfoCatSettingsMenu(), new InfoCatSettingsMenuDelegate()];
+    }
+
     // Return the initial view of your application here
     function getInitialView() as [Views] or [Views, InputDelegates] {
         return [ new InfoCatView() ];

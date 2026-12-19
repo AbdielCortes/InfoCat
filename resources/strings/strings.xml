@@ -1,3 +1,11 @@
 <strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <string id="AppName">InfoCat</string>
+    <string id="TopLeftData">Top left data</string>
+    <string id="TopMiddleData">Top middle data</string>
+    <string id="TopRightData">Top right data</string>
+    <string id="Temperature">Temperature</string>
+    <string id="ProgressBar">Progress bar</string>
+    <string id="Date">Date</string>
+    <string id="On">On</string>
+    <string id="Off">Off</string>
 </strings>
