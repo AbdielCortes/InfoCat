@@ -29,6 +29,12 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
             "NoseData",
             {}
         ));
+        addItem(new MenuItem(
+            Rez.Strings.ProgressBar,
+            getToggleLabel("ProgressBar"),
+            "ProgressBar",
+            {}
+        ));
     }
 
     private function getToggleLabel(propertyKey as String) {

@@ -61,7 +61,9 @@ class InfoCatView extends WatchUi.WatchFace {
             drawTemperature(dc);
         }
         drawDate(dc);
-        drawDaylightProgress(dc);
+        if (isFieldEnabled("ProgressBar")) {
+            drawDaylightProgress(dc);
+        }
     }
 
     private function isFieldEnabled(propertyKey as String) as Boolean {
