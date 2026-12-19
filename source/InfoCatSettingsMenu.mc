@@ -23,6 +23,12 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
             "TopRightData",
             {}
         ));
+        addItem(new MenuItem(
+            Rez.Strings.NoseData,
+            getToggleLabel("NoseData"),
+            "NoseData",
+            {}
+        ));
     }
 
     private function getToggleLabel(propertyKey as String) {

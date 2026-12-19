@@ -3,6 +3,7 @@
     <string id="TopLeftData">Dados topo esq.</string>
     <string id="TopMiddleData">Dados topo centro</string>
     <string id="TopRightData">Dados topo dir.</string>
+    <string id="NoseData">Dados nariz</string>
     <string id="On">Ativado</string>
     <string id="Off">Desativado</string>
 </strings>

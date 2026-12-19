@@ -2,4 +2,5 @@
     <property id="TopLeftData" type="boolean">true</property>
     <property id="TopMiddleData" type="boolean">true</property>
     <property id="TopRightData" type="boolean">true</property>
+    <property id="NoseData" type="boolean">true</property>
 </properties>
