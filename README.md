@@ -78,6 +78,8 @@ Cat themed Garmin watch face
 
 [Heart Disease](https://svgowl.com/icons/6401353/heart-disease) by Shmidt Sergey
 
+[Cat 1](https://svgowl.com/icons/481277/cat-1) by Icooon Mono
+
 [Crescent Moon](https://svgowl.com/icons/10635939/crescent-moon) by Reza Nur
 
 [Dog Prints](https://svgowl.com/icons/9885864/dog-prints) by Solid Icon Co
