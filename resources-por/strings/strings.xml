@@ -1,13 +1,13 @@
 <strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <string id="AppName">GatoInfo</string>
     <string id="TopLeftData">Dados topo esq.</string>
-    <string id="TopLeftDataType">Dado superior esq.</string>
-    <string id="BatteryPercentage">Percentagem da bateria</string>
+    <string id="TopLeftDataType">Dados topo esq.</string>
+    <string id="BatteryPercentage">% da bateria</string>
     <string id="CaloriesBurned">Calorias queimadas</string>
     <string id="DistanceTraveled">Distância percorrida</string>
     <string id="FloorsClimbed">Andares subidos</string>
     <string id="HeartRate">Frequência cardíaca</string>
-    <string id="NotificationCount">Contagem de notificações</string>
+    <string id="NotificationCount">Cont. de notificações</string>
     <string id="Steps">Passos</string>
     <string id="TopMiddleData">Dados topo centro</string>
     <string id="TopMiddleDataType">Dados topo centro</string>
