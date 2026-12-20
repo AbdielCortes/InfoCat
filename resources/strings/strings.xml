@@ -1,10 +1,18 @@
 <strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
     <string id="AppName">InfoCat</string>
-    <string id="TopLeftData">Top left data</string>
-    <string id="TopMiddleData">Top middle data</string>
-    <string id="TopRightData">Top right data</string>
+    <string id="BatteryPercentage">Battery percentage</string>
+    <string id="CaloriesBurned">Calories burned</string>
+    <string id="DistanceTraveled">Distance traveled</string>
+    <string id="FloorsClimbed">Floors climbed</string>
+    <string id="HeartRate">Heart rate</string>
+    <string id="None">None</string>
+    <string id="NotificationCount">Notification count</string>
+    <string id="Steps">Steps</string>
+    <string id="TopLeftDataType">Top left data</string>
+    <string id="TopMiddleDataType">Top middle data</string>
+    <string id="TopRightDataType">Top right data</string>
+    <string id="SelectMetric">Select metric</string>
     <string id="Temperature">Temperature</string>
-    <string id="TemperatureType">Temperature type</string>
     <string id="FeelsLike">Feels like</string>
     <string id="ActualTemperature">Actual</string>
     <string id="Selected">Selected</string>

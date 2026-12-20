@@ -55,18 +55,34 @@ class InfoCatView extends WatchUi.WatchFace {
         var activityInfo = ActivityMonitor.getInfo();
 
         drawBackground(dc);
-        if (isFieldEnabled("TopLeftData")) {
-            drawTopLeftData(dc, GetData.getHeartRate(), heart);
+        var topLeftDataType = getSelectedDataType("TopLeftDataType");
+        if (topLeftDataType != 5) {
+            drawTopLeftData(
+                dc,
+                GetData.getData(topLeftDataType, activityInfo),
+                getDataIcon(topLeftDataType)
+            );
         }
-        if (isFieldEnabled("TopMiddleData")) {
-            drawTopMiddleData(dc, GetData.getSteps(activityInfo), pawPrints);
+        var topMiddleDataType = getSelectedDataType("TopMiddleDataType");
+        if (topMiddleDataType != 5) {
+            drawTopMiddleData(
+                dc,
+                GetData.getData(topMiddleDataType, activityInfo),
+                getDataIcon(topMiddleDataType)
+            );
         }
-        if (isFieldEnabled("TopRightData")) {
-            drawTopRightData(dc, GetData.getFloorsClimbed(activityInfo), stairs);
+        var topRightDataType = getSelectedDataType("TopRightDataType");
+        if (topRightDataType != 5) {
+            drawTopRightData(
+                dc,
+                GetData.getData(topRightDataType, activityInfo),
+                getDataIcon(topRightDataType)
+            );
         }
         drawTime(dc);
-        if (isFieldEnabled("Temperature")) {
-            drawTemperature(dc, isFieldEnabled("FeelsLike"));
+        var temperature = getSelectedTemperature();
+        if (temperature != 2) {
+            drawTemperature(dc, temperature);
         }
         if (isFieldEnabled("Date")) {
             drawDate(dc);
@@ -83,6 +99,26 @@ class InfoCatView extends WatchUi.WatchFace {
         }
 
         return setting as Lang.Boolean;
+    }
+
+    private function getDataIcon(dataType as Number) as Graphics.BitmapType {
+        if (dataType == 0) {
+            return battery;
+        } else if (dataType == 1) {
+            return fire;
+        } else if (dataType == 2) {
+            return distance;
+        } else if (dataType == 3) {
+            return stairs;
+        } else if (dataType == 4) {
+            return heart;
+        } else if (dataType == 6) {
+            return notifications;
+        } else if (dataType == 7) {
+            return pawPrints;
+        }
+
+        return heart;
     }
 
     // Called when this View is removed from the screen. Save the
@@ -105,7 +141,7 @@ class InfoCatView extends WatchUi.WatchFace {
 
     private function drawTopLeftData(
         dc as Dc,
-        heartRateText as String,
+        dataText as String,
         icon as Graphics.BitmapType
     ) as Void {
         var font = Graphics.FONT_XTINY;
@@ -116,29 +152,29 @@ class InfoCatView extends WatchUi.WatchFace {
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawScaledBitmap(iconX, y, iconSize, iconSize, icon);
-        dc.drawText(textX, y, font, heartRateText, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(textX, y, font, dataText, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawTopMiddleData(
         dc as Dc,
-        stepsText as String,
+        dataText as String,
         icon as Graphics.BitmapType
     ) as Void {
         var font = Graphics.FONT_XTINY;
         var iconSize = Graphics.getFontHeight(font);
-        var textWidth = dc.getTextDimensions(stepsText, font)[0];
+        var textWidth = dc.getTextDimensions(dataText, font)[0];
         var iconX = ((faceWidth - (iconSize + textWidth)) / 2) - (faceWidth * 0.003);
         var textX = iconX + iconSize;
         var y = faceHeight * 0.11;
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawScaledBitmap(iconX, y, iconSize, iconSize, icon);
-        dc.drawText(textX, y, font, stepsText, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(textX, y, font, dataText, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawTopRightData(
         dc as Dc,
-        floorsText as String,
+        dataText as String,
         icon as Graphics.BitmapType
     ) as Void {
         var font = Graphics.FONT_XTINY;
@@ -149,7 +185,7 @@ class InfoCatView extends WatchUi.WatchFace {
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawScaledBitmap(iconX, y, iconSize, iconSize, icon);
-        dc.drawText(textX, y, font, floorsText, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(textX, y, font, dataText, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawTime(dc as Dc) as Void {
@@ -174,26 +210,26 @@ class InfoCatView extends WatchUi.WatchFace {
         dc.drawText(minuteX, y, font, minutesText, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
-    private function drawTemperature(dc as Dc, feelsLike as Boolean) as Void {
+    private function drawTemperature(dc as Dc, temperature as Number) as Void {
         var conditions = Weather.getCurrentConditions();
         var settings = System.getDeviceSettings();
         var temperatureText = "";
 
         if (conditions != null) {
             var temperatureValue;
-            if (feelsLike) {
+            if (temperature == 1) {
                 temperatureValue = conditions.feelsLikeTemperature;
             } else {
                 temperatureValue = conditions.temperature;
             }
 
             if (temperatureValue != null) {
-                var temperature = temperatureValue.toFloat();
+                var temperatureInDisplayUnits = temperatureValue.toFloat();
                 // Regardless of the selected units, temperature is stored as Celsius.
                 if (settings.temperatureUnits == System.UNIT_STATUTE) {
-                    temperature = (temperature * 9.0 / 5.0) + 32.0;
+                    temperatureInDisplayUnits = (temperatureInDisplayUnits * 9.0 / 5.0) + 32.0;
                 }
-                temperatureText = temperature.format("%.0f") + "°";
+                temperatureText = temperatureInDisplayUnits.format("%.0f") + "°";
             }
         }
 
