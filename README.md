@@ -1,15 +1,27 @@
 # InfoCat
 Cat themed Garmin watch face
 
-<img src="screenshot.png" alt="InfoCat running on a Garmin watch" width="500">
+<img src="readme-images/default.png" alt="InfoCat running on a Garmin watch" width="507">
+
+<p>
+  <img src="readme-images/fr265s.png" alt="InfoCat on a Forerunner 265S" width="170">
+  <img src="readme-images/fr965.png" alt="InfoCat on a Forerunner 965" width="175">
+  <img src="readme-images/venu441mm.png" alt="InfoCat on a Venu 4 41 mm" width="155">
+</p>
 
 ## Data Fields
 
-#### Top
+#### Top 
 
+Lets you choose 3 metrics to display, customizable with these fields:
+- Battery percentage
+- Calories burned
+- Distance traveled
+- Floors climbed
 - Heart rate
-- Floors climbed counter
-- Steps counter
+- None (don't display data in this part of the display)
+- Notification count
+- Steps
 
 #### Eyes
 
@@ -18,16 +30,25 @@ Cat themed Garmin watch face
 
 #### Nose
 
+Lets you choose between:
+- Actual temperature
 - Feels like temperature
+- Don't display anything on Nose
 
 #### Tongue
 
+By default shows:
 - Day of the week
 - Day of the month
+  
+Alternatively, lets you chose to not display anything on tongue
 
 #### Bottom
 
+By default shows:
 - Progress bar from sunrise to sunset; shows how much daylight you have left
+
+Alternatively, lets you chose to not display anything
 
 ## Supported Devices
 
