@@ -56,7 +56,12 @@ class InfoCatView extends WatchUi.WatchFace {
 
         drawBackground(dc);
         if (isFieldEnabled("TopLeftData")) {
-            drawTopLeftData(dc, GetData.getHeartRate(), heart);
+            var topLeftDataType = getTopLeftDataType();
+            drawTopLeftData(
+                dc,
+                GetData.getTopLeftData(topLeftDataType, activityInfo),
+                getTopLeftDataIcon(topLeftDataType)
+            );
         }
         if (isFieldEnabled("TopMiddleData")) {
             drawTopMiddleData(dc, GetData.getSteps(activityInfo), pawPrints);
@@ -83,6 +88,33 @@ class InfoCatView extends WatchUi.WatchFace {
         }
 
         return setting as Lang.Boolean;
+    }
+
+    private function getTopLeftDataType() as Number {
+        var setting = Application.Properties.getValue("TopLeftDataType");
+        if ((setting == null) || !(setting instanceof Lang.Number)) {
+            return 0;
+        }
+
+        return setting as Lang.Number;
+    }
+
+    private function getTopLeftDataIcon(dataType as Number) as Graphics.BitmapType {
+        if (dataType == 1) {
+            return stairs;
+        } else if (dataType == 2) {
+            return pawPrints;
+        } else if (dataType == 3) {
+            return fire;
+        } else if (dataType == 4) {
+            return distance;
+        } else if (dataType == 5) {
+            return battery;
+        } else if (dataType == 6) {
+            return notifications;
+        }
+
+        return heart;
     }
 
     // Called when this View is removed from the screen. Save the

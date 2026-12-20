@@ -89,4 +89,24 @@ module GetData {
 
         return settings.notificationCount.toString();
     }
+
+    function getTopLeftData(dataType as Number, activityInfo as ActivityMonitor.Info) as String {
+        if (dataType == 0) {
+            return getHeartRate();
+        } else if (dataType == 1) {
+            return getFloorsClimbed(activityInfo);
+        } else if (dataType == 2) {
+            return getSteps(activityInfo);
+        } else if (dataType == 3) {
+            return getCaloriesBurned(activityInfo);
+        } else if (dataType == 4) {
+            return getDistanceTraveled(activityInfo);
+        } else if (dataType == 5) {
+            return getBatteryPercentage();
+        } else if (dataType == 6) {
+            return getNotificationCount();
+        }
+
+        return "--";
+    }
 }
