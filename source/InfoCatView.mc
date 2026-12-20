@@ -55,24 +55,24 @@ class InfoCatView extends WatchUi.WatchFace {
         var activityInfo = ActivityMonitor.getInfo();
 
         drawBackground(dc);
-        if (isFieldEnabled("TopLeftData")) {
-            var topLeftDataType = getSelectedDataType("TopLeftDataType");
+        var topLeftDataType = getSelectedDataType("TopLeftDataType");
+        if (topLeftDataType != 5) {
             drawTopLeftData(
                 dc,
                 GetData.getData(topLeftDataType, activityInfo),
                 getDataIcon(topLeftDataType)
             );
         }
-        if (isFieldEnabled("TopMiddleData")) {
-            var topMiddleDataType = getSelectedDataType("TopMiddleDataType");
+        var topMiddleDataType = getSelectedDataType("TopMiddleDataType");
+        if (topMiddleDataType != 5) {
             drawTopMiddleData(
                 dc,
                 GetData.getData(topMiddleDataType, activityInfo),
                 getDataIcon(topMiddleDataType)
             );
         }
-        if (isFieldEnabled("TopRightData")) {
-            var topRightDataType = getSelectedDataType("TopRightDataType");
+        var topRightDataType = getSelectedDataType("TopRightDataType");
+        if (topRightDataType != 5) {
             drawTopRightData(
                 dc,
                 GetData.getData(topRightDataType, activityInfo),
@@ -111,9 +111,9 @@ class InfoCatView extends WatchUi.WatchFace {
             return stairs;
         } else if (dataType == 4) {
             return heart;
-        } else if (dataType == 5) {
-            return notifications;
         } else if (dataType == 6) {
+            return notifications;
+        } else if (dataType == 7) {
             return pawPrints;
         }
 

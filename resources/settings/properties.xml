@@ -1,9 +1,6 @@
 <properties>
-    <property id="TopLeftData" type="boolean">true</property>
-    <property id="TopLeftDataType" type="number">0</property>
-    <property id="TopMiddleData" type="boolean">true</property>
-    <property id="TopMiddleDataType" type="number">6</property>
-    <property id="TopRightData" type="boolean">true</property>
+    <property id="TopLeftDataType" type="number">4</property>
+    <property id="TopMiddleDataType" type="number">7</property>
     <property id="TopRightDataType" type="number">3</property>
     <property id="Temperature" type="boolean">true</property>
     <property id="FeelsLike" type="boolean">true</property>

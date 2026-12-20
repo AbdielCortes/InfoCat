@@ -14,8 +14,10 @@ function isSettingEnabled(propertyKey as String) as Boolean {
 function getSelectedDataType(propertyKey as String) as Number {
     var setting = Application.Properties.getValue(propertyKey);
     if ((setting == null) || !(setting instanceof Lang.Number)) {
-        if (propertyKey.equals("TopMiddleDataType")) {
-            return 6;
+        if (propertyKey.equals("TopLeftDataType")) {
+            return 4;
+        } else if (propertyKey.equals("TopMiddleDataType")) {
+            return 7;
         } else if (propertyKey.equals("TopRightDataType")) {
             return 3;
         }
@@ -44,8 +46,10 @@ function getDataTypeLabel(dataType as Number) {
     } else if (dataType == 4) {
         return Rez.Strings.HeartRate;
     } else if (dataType == 5) {
-        return Rez.Strings.NotificationCount;
+        return Rez.Strings.None;
     } else if (dataType == 6) {
+        return Rez.Strings.NotificationCount;
+    } else if (dataType == 7) {
         return Rez.Strings.Steps;
     }
 
@@ -60,12 +64,6 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
 
     function initialize() {
         Menu2.initialize({:title => Rez.Strings.AppName});
-        addItem(new MenuItem(
-            Rez.Strings.TopLeftData,
-            getToggleLabel("TopLeftData"),
-            "TopLeftData",
-            {}
-        ));
         topLeftDataTypeItem = new MenuItem(
             Rez.Strings.TopLeftDataType,
             getDataTypeLabel(getSelectedDataType("TopLeftDataType")),
@@ -73,12 +71,6 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
             {}
         );
         addItem(topLeftDataTypeItem);
-        addItem(new MenuItem(
-            Rez.Strings.TopMiddleData,
-            getToggleLabel("TopMiddleData"),
-            "TopMiddleData",
-            {}
-        ));
         topMiddleDataTypeItem = new MenuItem(
             Rez.Strings.TopMiddleDataType,
             getDataTypeLabel(getSelectedDataType("TopMiddleDataType")),
@@ -86,12 +78,6 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
             {}
         );
         addItem(topMiddleDataTypeItem);
-        addItem(new MenuItem(
-            Rez.Strings.TopRightData,
-            getToggleLabel("TopRightData"),
-            "TopRightData",
-            {}
-        ));
         topRightDataTypeItem = new MenuItem(
             Rez.Strings.TopRightDataType,
             getDataTypeLabel(getSelectedDataType("TopRightDataType")),
@@ -221,15 +207,21 @@ class DataTypeMenu extends WatchUi.Menu2 {
             {}
         ));
         addItem(new MenuItem(
-            Rez.Strings.NotificationCount,
+            Rez.Strings.None,
             dataType == 5 ? Rez.Strings.Selected : null,
             5,
             {}
         ));
         addItem(new MenuItem(
-            Rez.Strings.Steps,
+            Rez.Strings.NotificationCount,
             dataType == 6 ? Rez.Strings.Selected : null,
             6,
+            {}
+        ));
+        addItem(new MenuItem(
+            Rez.Strings.Steps,
+            dataType == 7 ? Rez.Strings.Selected : null,
+            7,
             {}
         ));
     }

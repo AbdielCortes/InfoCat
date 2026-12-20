@@ -1,7 +1,4 @@
 <settings>
-    <setting propertyKey="@Properties.TopLeftData" title="@Strings.TopLeftData">
-        <settingConfig type="boolean" required="true"/>
-    </setting>
     <setting propertyKey="@Properties.TopLeftDataType" title="@Strings.TopLeftDataType">
         <settingConfig type="list">
             <listEntry value="0">@Strings.BatteryPercentage</listEntry>
@@ -9,12 +6,10 @@
             <listEntry value="2">@Strings.DistanceTraveled</listEntry>
             <listEntry value="3">@Strings.FloorsClimbed</listEntry>
             <listEntry value="4">@Strings.HeartRate</listEntry>
-            <listEntry value="5">@Strings.NotificationCount</listEntry>
-            <listEntry value="6">@Strings.Steps</listEntry>
+            <listEntry value="5">@Strings.None</listEntry>
+            <listEntry value="6">@Strings.NotificationCount</listEntry>
+            <listEntry value="7">@Strings.Steps</listEntry>
         </settingConfig>
-    </setting>
-    <setting propertyKey="@Properties.TopMiddleData" title="@Strings.TopMiddleData">
-        <settingConfig type="boolean" required="true"/>
     </setting>
     <setting propertyKey="@Properties.TopMiddleDataType" title="@Strings.TopMiddleDataType">
         <settingConfig type="list">
@@ -23,12 +18,10 @@
             <listEntry value="2">@Strings.DistanceTraveled</listEntry>
             <listEntry value="3">@Strings.FloorsClimbed</listEntry>
             <listEntry value="4">@Strings.HeartRate</listEntry>
-            <listEntry value="5">@Strings.NotificationCount</listEntry>
-            <listEntry value="6">@Strings.Steps</listEntry>
+            <listEntry value="5">@Strings.None</listEntry>
+            <listEntry value="6">@Strings.NotificationCount</listEntry>
+            <listEntry value="7">@Strings.Steps</listEntry>
         </settingConfig>
-    </setting>
-    <setting propertyKey="@Properties.TopRightData" title="@Strings.TopRightData">
-        <settingConfig type="boolean" required="true"/>
     </setting>
     <setting propertyKey="@Properties.TopRightDataType" title="@Strings.TopRightDataType">
         <settingConfig type="list">
@@ -37,8 +30,9 @@
             <listEntry value="2">@Strings.DistanceTraveled</listEntry>
             <listEntry value="3">@Strings.FloorsClimbed</listEntry>
             <listEntry value="4">@Strings.HeartRate</listEntry>
-            <listEntry value="5">@Strings.NotificationCount</listEntry>
-            <listEntry value="6">@Strings.Steps</listEntry>
+            <listEntry value="5">@Strings.None</listEntry>
+            <listEntry value="6">@Strings.NotificationCount</listEntry>
+            <listEntry value="7">@Strings.Steps</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Temperature" title="@Strings.Temperature">

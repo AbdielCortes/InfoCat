@@ -102,8 +102,11 @@ module GetData {
         } else if (dataType == 4) {
             return getHeartRate();
         } else if (dataType == 5) {
+            return ""; // data field off 
+        }
+        else if (dataType == 6) {
             return getNotificationCount();
-        } else if (dataType == 6) {
+        } else if (dataType == 7) {
             return getSteps(activityInfo);
         }
 
