@@ -2,8 +2,17 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
+function isSettingEnabled(propertyKey as String) as Boolean {
+    var setting = Application.Properties.getValue(propertyKey);
+    if ((setting == null) || !(setting instanceof Lang.Boolean)) {
+        return true;
+    }
+
+    return setting as Lang.Boolean;
+}
+
 class InfoCatSettingsMenu extends WatchUi.Menu2 {
-    private var temperatureTypeItem;
+    private var temperatureTypeItem as WatchUi.MenuItem;
 
     function initialize() {
         Menu2.initialize({:title => Rez.Strings.AppName});
@@ -59,20 +68,11 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
     }
 
     private function getToggleLabel(propertyKey as String) {
-        return isEnabled(propertyKey) ? Rez.Strings.On : Rez.Strings.Off;
+        return isSettingEnabled(propertyKey) ? Rez.Strings.On : Rez.Strings.Off;
     }
 
     private function getTemperatureTypeLabel() {
-        return isEnabled("FeelsLike") ? Rez.Strings.FeelsLike : Rez.Strings.ActualTemperature;
-    }
-
-    private function isEnabled(propertyKey as String) as Boolean {
-        var setting = Application.Properties.getValue(propertyKey);
-        if ((setting == null) || !(setting instanceof Lang.Boolean)) {
-            return true;
-        }
-
-        return setting as Lang.Boolean;
+        return isSettingEnabled("FeelsLike") ? Rez.Strings.FeelsLike : Rez.Strings.ActualTemperature;
     }
 }
 
@@ -84,19 +84,10 @@ class InfoCatSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
         Menu2InputDelegate.initialize();
     }
 
-    private function isEnabled(propertyKey as String) as Boolean {
-        var setting = Application.Properties.getValue(propertyKey);
-        if ((setting == null) || !(setting instanceof Lang.Boolean)) {
-            return true;
-        }
-
-        return setting as Lang.Boolean;
-    }
-
     function onSelect(item) {
         var propertyKey = item.getId() as String;
         if (propertyKey.equals("FeelsLike")) {
-            var menu = new TemperatureTypeMenu(isEnabled("FeelsLike"));
+            var menu = new TemperatureTypeMenu(isSettingEnabled("FeelsLike"));
             WatchUi.pushView(
                 menu,
                 new TemperatureTypeMenuDelegate(settingsMenu),
@@ -105,10 +96,7 @@ class InfoCatSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
             return;
         }
 
-        var setting = Application.Properties.getValue(propertyKey);
-        var enabled = (setting == null) || !(setting instanceof Lang.Boolean) ||
-            (setting as Lang.Boolean);
-        var newValue = !enabled;
+        var newValue = !isSettingEnabled(propertyKey);
 
         Application.Properties.setValue(propertyKey, newValue);
         item.setSubLabel(newValue ? Rez.Strings.On : Rez.Strings.Off);
@@ -146,6 +134,7 @@ class TemperatureTypeMenuDelegate extends WatchUi.Menu2InputDelegate {
         var feelsLike = choice.equals("FeelsLike");
 
         Application.Properties.setValue("FeelsLike", feelsLike);
+        WatchUi.requestUpdate();
         settingsMenu.setTemperatureTypeLabel(feelsLike);
         WatchUi.popView(WatchUi.SLIDE_DOWN);
     }
