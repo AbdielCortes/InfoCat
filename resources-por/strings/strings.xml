@@ -4,6 +4,10 @@
     <string id="TopMiddleData">Dados topo centro</string>
     <string id="TopRightData">Dados topo dir.</string>
     <string id="Temperature">Temperatura</string>
+    <string id="TemperatureType">Tipo de temperatura</string>
+    <string id="FeelsLike">Sensação térmica</string>
+    <string id="ActualTemperature">Real</string>
+    <string id="Selected">Selecionada</string>
     <string id="ProgressBar">Barra de progresso</string>
     <string id="Date">Data</string>
     <string id="On">Ativado</string>

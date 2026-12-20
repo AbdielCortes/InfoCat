@@ -21,7 +21,8 @@ class InfoCatApp extends Application.AppBase {
     }
 
     function getSettingsView() {
-        return [new InfoCatSettingsMenu(), new InfoCatSettingsMenuDelegate()];
+        var settingsMenu = new InfoCatSettingsMenu();
+        return [settingsMenu, new InfoCatSettingsMenuDelegate(settingsMenu)];
     }
 
     // Return the initial view of your application here
