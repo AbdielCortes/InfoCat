@@ -7,4 +7,5 @@
     <bitmap id="Sun" filename="sun.png" dithering="none" />
     <bitmap id="Moon" filename="moon.png" dithering="none" />
     <bitmap id="Fire" filename="fire.png" dithering="none" />
+    <bitmap id="Distance" filename="distance.png" dithering="none" />
 </drawables>

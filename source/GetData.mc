@@ -2,6 +2,7 @@ import Toybox.Activity;
 import Toybox.ActivityMonitor;
 import Toybox.Lang;
 import Toybox.Math;
+import Toybox.System;
 
 module GetData {
     function formatActivityCount(count as Number) as String {
@@ -58,5 +59,20 @@ module GetData {
         }
 
         return caloriesText;
+    }
+
+    function getDistanceTraveled() as String {
+        var activityInfo = ActivityMonitor.getInfo();
+        if (!(activityInfo has :distance) || (activityInfo.distance == null)) {
+            return "--";
+        }
+
+        var settings = System.getDeviceSettings();
+        var distance = activityInfo.distance.toFloat();
+        if (settings.distanceUnits == System.UNIT_STATUTE) {
+            return (distance / 160934.4).format("%.1f"); // Miles
+        }
+
+        return (distance / 100000.0).format("%.1f"); // Kilometers
     }
 }
