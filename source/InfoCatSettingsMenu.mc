@@ -28,6 +28,27 @@ function getSelectedDataType(propertyKey as String) as Number {
     return setting as Lang.Number;
 }
 
+function getSelectedTemperature() as Number {
+    var setting = Application.Properties.getValue("Temperature");
+    if ((setting == null) || !(setting instanceof Lang.Number)) {
+        return 1;
+    }
+
+    return setting as Lang.Number;
+}
+
+function getTemperatureLabel(temperature as Number) {
+    if (temperature == 0) {
+        return Rez.Strings.ActualTemperature;
+    } else if (temperature == 1) {
+        return Rez.Strings.FeelsLike;
+    } else if (temperature == 2) {
+        return Rez.Strings.None;
+    }
+
+    return Rez.Strings.FeelsLike;
+}
+
 function isDataTypeProperty(propertyKey as String) as Boolean {
     return propertyKey.equals("TopLeftDataType") ||
         propertyKey.equals("TopMiddleDataType") ||
@@ -57,7 +78,7 @@ function getDataTypeLabel(dataType as Number) {
 }
 
 class InfoCatSettingsMenu extends WatchUi.Menu2 {
-    private var temperatureTypeItem as WatchUi.MenuItem;
+    private var temperatureItem as WatchUi.MenuItem;
     private var topLeftDataTypeItem as WatchUi.MenuItem;
     private var topMiddleDataTypeItem as WatchUi.MenuItem;
     private var topRightDataTypeItem as WatchUi.MenuItem;
@@ -85,19 +106,13 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
             {}
         );
         addItem(topRightDataTypeItem);
-        addItem(new MenuItem(
+        temperatureItem = new MenuItem(
             Rez.Strings.Temperature,
-            getToggleLabel("Temperature"),
+            getTemperatureLabel(getSelectedTemperature()),
             "Temperature",
             {}
-        ));
-        temperatureTypeItem = new MenuItem(
-            Rez.Strings.TemperatureType,
-            getTemperatureTypeLabel(),
-            "FeelsLike",
-            {}
         );
-        addItem(temperatureTypeItem);
+        addItem(temperatureItem);
         addItem(new MenuItem(
             Rez.Strings.Date,
             getToggleLabel("Date"),
@@ -112,10 +127,8 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
         ));
     }
 
-    function setTemperatureTypeLabel(feelsLike as Boolean) as Void {
-        temperatureTypeItem.setSubLabel(
-            feelsLike ? Rez.Strings.FeelsLike : Rez.Strings.ActualTemperature
-        );
+    function setTemperatureLabel(temperature as Number) as Void {
+        temperatureItem.setSubLabel(getTemperatureLabel(temperature));
     }
 
     function setDataTypeLabel(propertyKey as String, dataType as Number) as Void {
@@ -133,9 +146,6 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
         return isSettingEnabled(propertyKey) ? Rez.Strings.On : Rez.Strings.Off;
     }
 
-    private function getTemperatureTypeLabel() {
-        return isSettingEnabled("FeelsLike") ? Rez.Strings.FeelsLike : Rez.Strings.ActualTemperature;
-    }
 }
 
 class InfoCatSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
@@ -156,11 +166,11 @@ class InfoCatSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
                 WatchUi.SLIDE_UP
             );
             return;
-        } else if (propertyKey.equals("FeelsLike")) {
-            var menu = new TemperatureTypeMenu(isSettingEnabled("FeelsLike"));
+        } else if (propertyKey.equals("Temperature")) {
+            var menu = new TemperatureMenu(getSelectedTemperature());
             WatchUi.pushView(
                 menu,
-                new TemperatureTypeMenuDelegate(settingsMenu),
+                new TemperatureMenuDelegate(settingsMenu),
                 WatchUi.SLIDE_UP
             );
             return;
@@ -251,25 +261,31 @@ class DataTypeMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 }
 
-class TemperatureTypeMenu extends WatchUi.Menu2 {
-    function initialize(feelsLike as Boolean) {
-        Menu2.initialize({:title => Rez.Strings.TemperatureType});
+class TemperatureMenu extends WatchUi.Menu2 {
+    function initialize(temperature as Number) {
+        Menu2.initialize({:title => Rez.Strings.Temperature});
         addItem(new MenuItem(
-            Rez.Strings.FeelsLike,
-            feelsLike ? Rez.Strings.Selected : null,
-            "FeelsLike",
+            Rez.Strings.ActualTemperature,
+            temperature == 0 ? Rez.Strings.Selected : null,
+            0,
             {}
         ));
         addItem(new MenuItem(
-            Rez.Strings.ActualTemperature,
-            feelsLike ? null : Rez.Strings.Selected,
-            "ActualTemperature",
+            Rez.Strings.FeelsLike,
+            temperature == 1 ? Rez.Strings.Selected : null,
+            1,
+            {}
+        ));
+        addItem(new MenuItem(
+            Rez.Strings.None,
+            temperature == 2 ? Rez.Strings.Selected : null,
+            2,
             {}
         ));
     }
 }
 
-class TemperatureTypeMenuDelegate extends WatchUi.Menu2InputDelegate {
+class TemperatureMenuDelegate extends WatchUi.Menu2InputDelegate {
     private var settingsMenu as InfoCatSettingsMenu;
 
     function initialize(menu as InfoCatSettingsMenu) {
@@ -278,12 +294,11 @@ class TemperatureTypeMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 
     function onSelect(item) {
-        var choice = item.getId() as String;
-        var feelsLike = choice.equals("FeelsLike");
+        var temperature = item.getId() as Number;
 
-        Application.Properties.setValue("FeelsLike", feelsLike);
+        Application.Properties.setValue("Temperature", temperature);
         WatchUi.requestUpdate();
-        settingsMenu.setTemperatureTypeLabel(feelsLike);
+        settingsMenu.setTemperatureLabel(temperature);
         WatchUi.popView(WatchUi.SLIDE_DOWN);
     }
 

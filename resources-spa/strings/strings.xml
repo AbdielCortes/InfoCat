@@ -13,7 +13,6 @@
     <string id="TopRightDataType">Datos arriba der.</string>
     <string id="SelectMetric">Seleccionar métrica</string>
     <string id="Temperature">Temperatura</string>
-    <string id="TemperatureType">Tipo de temperatura</string>
     <string id="FeelsLike">Sensación térmica</string>
     <string id="ActualTemperature">Real</string>
     <string id="Selected">Seleccionada</string>
