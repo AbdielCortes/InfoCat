@@ -2,13 +2,13 @@
     <string id="AppName">GatoInfo</string>
     <string id="TopLeftData">Dados topo esq.</string>
     <string id="TopLeftDataType">Dado superior esquerdo</string>
-    <string id="HeartRate">Frequência cardíaca</string>
-    <string id="FloorsClimbed">Andares subidos</string>
-    <string id="Steps">Passos</string>
+    <string id="BatteryPercentage">Percentagem da bateria</string>
     <string id="CaloriesBurned">Calorias queimadas</string>
     <string id="DistanceTraveled">Distância percorrida</string>
-    <string id="BatteryPercentage">Percentagem da bateria</string>
+    <string id="FloorsClimbed">Andares subidos</string>
+    <string id="HeartRate">Frequência cardíaca</string>
     <string id="NotificationCount">Contagem de notificações</string>
+    <string id="Steps">Passos</string>
     <string id="TopMiddleData">Dados topo centro</string>
     <string id="TopRightData">Dados topo dir.</string>
     <string id="Temperature">Temperatura</string>

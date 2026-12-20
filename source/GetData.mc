@@ -17,35 +17,13 @@ module GetData {
         return countText;
     }
 
-    function getHeartRate() as String {
-        var activityInfo = Activity.getActivityInfo();
-        var heartRateText = "--";
-
-        if ((activityInfo has :currentHeartRate) && (activityInfo.currentHeartRate != null)) {
-            heartRateText = activityInfo.currentHeartRate.toString();
+    function getBatteryPercentage() as String {
+        var systemStats = System.getSystemStats();
+        if (!(systemStats has :battery) || (systemStats.battery == null)) {
+            return "--";
         }
 
-        return heartRateText;
-    }
-
-    function getFloorsClimbed(activityInfo as ActivityMonitor.Info) as String {
-        var floorsText = "--";
-
-        if ((activityInfo has :floorsClimbed) && (activityInfo.floorsClimbed != null)) {
-            floorsText = formatActivityCount(activityInfo.floorsClimbed);
-        }
-
-        return floorsText;
-    }
-
-    function getSteps(activityInfo as ActivityMonitor.Info) as String {
-        var stepsText = "--";
-
-        if ((activityInfo has :steps) && (activityInfo.steps != null)) {
-            stepsText = formatActivityCount(activityInfo.steps);
-        }
-
-        return stepsText;
+        return systemStats.battery.format("%.0f") + "%";
     }
 
     function getCaloriesBurned(activityInfo as ActivityMonitor.Info) as String {
@@ -72,13 +50,25 @@ module GetData {
         return (distance / 100000.0).format("%.1f"); // Kilometers
     }
 
-    function getBatteryPercentage() as String {
-        var systemStats = System.getSystemStats();
-        if (!(systemStats has :battery) || (systemStats.battery == null)) {
-            return "--";
+    function getFloorsClimbed(activityInfo as ActivityMonitor.Info) as String {
+        var floorsText = "--";
+
+        if ((activityInfo has :floorsClimbed) && (activityInfo.floorsClimbed != null)) {
+            floorsText = formatActivityCount(activityInfo.floorsClimbed);
         }
 
-        return systemStats.battery.format("%.0f") + "%";
+        return floorsText;
+    }
+
+    function getHeartRate() as String {
+        var activityInfo = Activity.getActivityInfo();
+        var heartRateText = "--";
+
+        if ((activityInfo has :currentHeartRate) && (activityInfo.currentHeartRate != null)) {
+            heartRateText = activityInfo.currentHeartRate.toString();
+        }
+
+        return heartRateText;
     }
 
     function getNotificationCount() as String {
@@ -90,21 +80,31 @@ module GetData {
         return settings.notificationCount.toString();
     }
 
+    function getSteps(activityInfo as ActivityMonitor.Info) as String {
+        var stepsText = "--";
+
+        if ((activityInfo has :steps) && (activityInfo.steps != null)) {
+            stepsText = formatActivityCount(activityInfo.steps);
+        }
+
+        return stepsText;
+    }
+
     function getTopLeftData(dataType as Number, activityInfo as ActivityMonitor.Info) as String {
         if (dataType == 0) {
-            return getHeartRate();
-        } else if (dataType == 1) {
-            return getFloorsClimbed(activityInfo);
-        } else if (dataType == 2) {
-            return getSteps(activityInfo);
-        } else if (dataType == 3) {
-            return getCaloriesBurned(activityInfo);
-        } else if (dataType == 4) {
-            return getDistanceTraveled(activityInfo);
-        } else if (dataType == 5) {
             return getBatteryPercentage();
-        } else if (dataType == 6) {
+        } else if (dataType == 1) {
+            return getCaloriesBurned(activityInfo);
+        } else if (dataType == 2) {
+            return getDistanceTraveled(activityInfo);
+        } else if (dataType == 3) {
+            return getFloorsClimbed(activityInfo);
+        } else if (dataType == 4) {
+            return getHeartRate();
+        } else if (dataType == 5) {
             return getNotificationCount();
+        } else if (dataType == 6) {
+            return getSteps(activityInfo);
         }
 
         return "--";

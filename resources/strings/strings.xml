@@ -2,13 +2,13 @@
     <string id="AppName">InfoCat</string>
     <string id="TopLeftData">Top left data</string>
     <string id="TopLeftDataType">Top-left metric</string>
-    <string id="HeartRate">Heart rate</string>
-    <string id="FloorsClimbed">Floors climbed</string>
-    <string id="Steps">Steps</string>
+    <string id="BatteryPercentage">Battery percentage</string>
     <string id="CaloriesBurned">Calories burned</string>
     <string id="DistanceTraveled">Distance traveled</string>
-    <string id="BatteryPercentage">Battery percentage</string>
+    <string id="FloorsClimbed">Floors climbed</string>
+    <string id="HeartRate">Heart rate</string>
     <string id="NotificationCount">Notification count</string>
+    <string id="Steps">Steps</string>
     <string id="TopMiddleData">Top middle data</string>
     <string id="TopRightData">Top right data</string>
     <string id="Temperature">Temperature</string>

@@ -21,21 +21,23 @@ function getTopLeftDataType() as Number {
 }
 
 function getTopLeftDataTypeLabel(dataType as Number) {
-    if (dataType == 1) {
-        return Rez.Strings.FloorsClimbed;
-    } else if (dataType == 2) {
-        return Rez.Strings.Steps;
-    } else if (dataType == 3) {
-        return Rez.Strings.CaloriesBurned;
-    } else if (dataType == 4) {
-        return Rez.Strings.DistanceTraveled;
-    } else if (dataType == 5) {
+    if (dataType == 0) {
         return Rez.Strings.BatteryPercentage;
-    } else if (dataType == 6) {
+    } else if (dataType == 1) {
+        return Rez.Strings.CaloriesBurned;
+    } else if (dataType == 2) {
+        return Rez.Strings.DistanceTraveled;
+    } else if (dataType == 3) {
+        return Rez.Strings.FloorsClimbed;
+    } else if (dataType == 4) {
+        return Rez.Strings.HeartRate;
+    } else if (dataType == 5) {
         return Rez.Strings.NotificationCount;
+    } else if (dataType == 6) {
+        return Rez.Strings.Steps;
     }
 
-    return Rez.Strings.HeartRate;
+    return Rez.Strings.BatteryPercentage;
 }
 
 class InfoCatSettingsMenu extends WatchUi.Menu2 {
@@ -154,43 +156,43 @@ class TopLeftDataTypeMenu extends WatchUi.Menu2 {
     function initialize(dataType as Number) {
         Menu2.initialize({:title => Rez.Strings.TopLeftDataType});
         addItem(new MenuItem(
-            Rez.Strings.HeartRate,
+            Rez.Strings.BatteryPercentage,
             dataType == 0 ? Rez.Strings.Selected : null,
             0,
             {}
         ));
         addItem(new MenuItem(
-            Rez.Strings.FloorsClimbed,
+            Rez.Strings.CaloriesBurned,
             dataType == 1 ? Rez.Strings.Selected : null,
             1,
             {}
         ));
         addItem(new MenuItem(
-            Rez.Strings.Steps,
+            Rez.Strings.DistanceTraveled,
             dataType == 2 ? Rez.Strings.Selected : null,
             2,
             {}
         ));
         addItem(new MenuItem(
-            Rez.Strings.CaloriesBurned,
+            Rez.Strings.FloorsClimbed,
             dataType == 3 ? Rez.Strings.Selected : null,
             3,
             {}
         ));
         addItem(new MenuItem(
-            Rez.Strings.DistanceTraveled,
+            Rez.Strings.HeartRate,
             dataType == 4 ? Rez.Strings.Selected : null,
             4,
             {}
         ));
         addItem(new MenuItem(
-            Rez.Strings.BatteryPercentage,
+            Rez.Strings.NotificationCount,
             dataType == 5 ? Rez.Strings.Selected : null,
             5,
             {}
         ));
         addItem(new MenuItem(
-            Rez.Strings.NotificationCount,
+            Rez.Strings.Steps,
             dataType == 6 ? Rez.Strings.Selected : null,
             6,
             {}

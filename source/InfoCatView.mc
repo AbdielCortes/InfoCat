@@ -100,18 +100,20 @@ class InfoCatView extends WatchUi.WatchFace {
     }
 
     private function getTopLeftDataIcon(dataType as Number) as Graphics.BitmapType {
-        if (dataType == 1) {
-            return stairs;
-        } else if (dataType == 2) {
-            return pawPrints;
-        } else if (dataType == 3) {
-            return fire;
-        } else if (dataType == 4) {
-            return distance;
-        } else if (dataType == 5) {
+        if (dataType == 0) {
             return battery;
-        } else if (dataType == 6) {
+        } else if (dataType == 1) {
+            return fire;
+        } else if (dataType == 2) {
+            return distance;
+        } else if (dataType == 3) {
+            return stairs;
+        } else if (dataType == 4) {
+            return heart;
+        } else if (dataType == 5) {
             return notifications;
+        } else if (dataType == 6) {
+            return pawPrints;
         }
 
         return heart;
