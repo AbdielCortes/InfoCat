@@ -75,4 +75,8 @@ module GetData {
 
         return (distance / 100000.0).format("%.1f"); // Kilometers
     }
+
+    function getBatteryPercentage() as String {
+        return System.getSystemStats().battery.format("%.0f") + "%";
+    }
 }

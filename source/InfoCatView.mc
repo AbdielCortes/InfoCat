@@ -18,6 +18,7 @@ class InfoCatView extends WatchUi.WatchFace {
     private var moon;
     private var fire;
     private var distance;
+    private var battery;
 
     function initialize() {
         WatchFace.initialize();
@@ -35,6 +36,7 @@ class InfoCatView extends WatchUi.WatchFace {
         moon = WatchUi.loadResource(Rez.Drawables.Moon);
         fire = WatchUi.loadResource(Rez.Drawables.Fire);
         distance = WatchUi.loadResource(Rez.Drawables.Distance);
+        battery = WatchUi.loadResource(Rez.Drawables.Battery);
         setLayout(Rez.Layouts.WatchFace(dc));
     }
 
