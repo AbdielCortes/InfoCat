@@ -90,6 +90,8 @@ Cat themed Garmin watch face
 
 [Dog Prints](https://svgowl.com/icons/9885864/dog-prints) by Solid Icon Co
 
+[Pint Distance Fill](https://svgowl.com/icons/346204/pin-distance-fill) by Remix Design
+
 [Stairs](https://svgowl.com/icons/10496171/stairs) by Gregor Cresnar
 
 [Sun](https://svgowl.com/icons/407540/sun) by Twitter
