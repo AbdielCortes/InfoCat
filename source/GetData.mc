@@ -1,0 +1,51 @@
+import Toybox.Activity;
+import Toybox.ActivityMonitor;
+import Toybox.Lang;
+import Toybox.Math;
+
+module GetData {
+    function formatActivityCount(count as Number) as String {
+        var countText = count.toString();
+        if (count >= 100000) {
+            countText = (count.toFloat() / 1000.0).format("%.0f") + "k";
+        } else if (count >= 10000) {
+            var tenthsOfThousands = Math.floor(count.toFloat() / 100.0);
+            countText = (tenthsOfThousands / 10.0).format("%.1f") + "k";
+        }
+
+        return countText;
+    }
+
+    function getHeartRate() as String {
+        var activityInfo = Activity.getActivityInfo();
+        var heartRateText = "--";
+
+        if ((activityInfo has :currentHeartRate) && (activityInfo.currentHeartRate != null)) {
+            heartRateText = activityInfo.currentHeartRate.toString();
+        }
+
+        return heartRateText;
+    }
+
+    function getFloorsClimbed() as String {
+        var activityInfo = ActivityMonitor.getInfo();
+        var floorsText = "--";
+
+        if ((activityInfo has :floorsClimbed) && (activityInfo.floorsClimbed != null)) {
+            floorsText = formatActivityCount(activityInfo.floorsClimbed);
+        }
+
+        return floorsText;
+    }
+
+    function getSteps() as String {
+        var activityInfo = ActivityMonitor.getInfo();
+        var stepsText = "--";
+
+        if ((activityInfo has :steps) && (activityInfo.steps != null)) {
+            stepsText = formatActivityCount(activityInfo.steps);
+        }
+
+        return stepsText;
+    }
+}
