@@ -48,7 +48,7 @@ Alternatively, lets you choose to not display anything on tongue
 By default shows:
 - Progress bar from sunrise to sunset; shows how much daylight you have left
 
-Alternatively, lets you choose to not display anything
+Alternatively, lets you choose to not display the progress bar
 
 ## Supported Devices
 
