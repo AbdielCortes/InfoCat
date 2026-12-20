@@ -1,6 +1,5 @@
-import Toybox.ActivityMonitor;
-import Toybox.Activity;
 import Toybox.Application;
+import Toybox.ActivityMonitor;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -18,6 +17,10 @@ class InfoCatView extends WatchUi.WatchFace {
     private var heart;
     private var sun;
     private var moon;
+    private var fire;
+    private var distance;
+    private var battery;
+    private var notifications;
 
     function initialize() {
         WatchFace.initialize();
@@ -33,6 +36,10 @@ class InfoCatView extends WatchUi.WatchFace {
         heart = WatchUi.loadResource(Rez.Drawables.Heart);
         sun = WatchUi.loadResource(Rez.Drawables.Sun);
         moon = WatchUi.loadResource(Rez.Drawables.Moon);
+        fire = WatchUi.loadResource(Rez.Drawables.Fire);
+        distance = WatchUi.loadResource(Rez.Drawables.Distance);
+        battery = WatchUi.loadResource(Rez.Drawables.Battery);
+        notifications = WatchUi.loadResource(Rez.Drawables.Notifications);
         setLayout(Rez.Layouts.WatchFace(dc));
     }
 
@@ -45,20 +52,21 @@ class InfoCatView extends WatchUi.WatchFace {
     // Update the view
     function onUpdate(dc as Dc) as Void {
         View.onUpdate(dc);
+        var activityInfo = ActivityMonitor.getInfo();
 
         drawBackground(dc);
         if (isFieldEnabled("TopLeftData")) {
-            drawHeartRate(dc);
-        }
-        if (isFieldEnabled("TopRightData")) {
-            drawFloorsClimbed(dc);
+            drawTopLeftData(dc, GetData.getHeartRate(), heart);
         }
         if (isFieldEnabled("TopMiddleData")) {
-            drawSteps(dc);
+            drawTopMiddleData(dc, GetData.getSteps(activityInfo), pawPrints);
+        }
+        if (isFieldEnabled("TopRightData")) {
+            drawTopRightData(dc, GetData.getFloorsClimbed(activityInfo), stairs);
         }
         drawTime(dc);
         if (isFieldEnabled("Temperature")) {
-            drawTemperature(dc);
+            drawTemperature(dc, true);
         }
         if (isFieldEnabled("Date")) {
             drawDate(dc);
@@ -95,26 +103,11 @@ class InfoCatView extends WatchUi.WatchFace {
         dc.drawScaledBitmap(0, 0, faceWidth, faceHeight, background);
     }
 
-    private function formatActivityCount(count as Number) as String {
-        var countText = count.toString();
-        if (count >= 100000) {
-            countText = (count.toFloat() / 1000.0).format("%.0f") + "k";
-        } else if (count >= 10000) {
-            var tenthsOfThousands = Math.floor(count.toFloat() / 100.0);
-            countText = (tenthsOfThousands / 10.0).format("%.1f") + "k";
-        }
-
-        return countText;
-    }
-
-    private function drawHeartRate(dc as Dc) as Void {
-        var activityInfo = Activity.getActivityInfo();
-        var heartRateText = "--";
-
-        if ((activityInfo has :currentHeartRate) && (activityInfo.currentHeartRate != null)) {
-            heartRateText = activityInfo.currentHeartRate.toString();
-        }
-
+    private function drawTopLeftData(
+        dc as Dc,
+        heartRateText as String,
+        icon as Graphics.BitmapType
+    ) as Void {
         var font = Graphics.FONT_XTINY;
         var iconX = faceWidth * 0.3;
         var iconSize = Graphics.getFontHeight(font);
@@ -122,37 +115,15 @@ class InfoCatView extends WatchUi.WatchFace {
         var y = faceHeight * 0.04;
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawScaledBitmap(iconX, y, iconSize, iconSize, heart);
+        dc.drawScaledBitmap(iconX, y, iconSize, iconSize, icon);
         dc.drawText(textX, y, font, heartRateText, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
-    private function drawFloorsClimbed(dc as Dc) as Void {
-        var activityInfo = ActivityMonitor.getInfo();
-        var floorsText = "--";
-
-        if ((activityInfo has :floorsClimbed) && (activityInfo.floorsClimbed != null)) {
-            floorsText = formatActivityCount(activityInfo.floorsClimbed);
-        }
-
-        var font = Graphics.FONT_XTINY;
-        var iconX = faceWidth * 0.53;
-        var iconSize = Graphics.getFontHeight(font);
-        var textX = iconX + iconSize;
-        var y = faceHeight * 0.04;
-
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawScaledBitmap(iconX, y, iconSize, iconSize, stairs);
-        dc.drawText(textX, y, font, floorsText, Graphics.TEXT_JUSTIFY_LEFT);
-    }
-
-    private function drawSteps(dc as Dc) as Void {
-        var activityInfo = ActivityMonitor.getInfo();
-        var stepsText = "--";
-
-        if ((activityInfo has :steps) && (activityInfo.steps != null)) {
-            stepsText = formatActivityCount(activityInfo.steps);
-        }
-
+    private function drawTopMiddleData(
+        dc as Dc,
+        stepsText as String,
+        icon as Graphics.BitmapType
+    ) as Void {
         var font = Graphics.FONT_XTINY;
         var iconSize = Graphics.getFontHeight(font);
         var textWidth = dc.getTextDimensions(stepsText, font)[0];
@@ -161,8 +132,24 @@ class InfoCatView extends WatchUi.WatchFace {
         var y = faceHeight * 0.11;
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawScaledBitmap(iconX, y, iconSize, iconSize, pawPrints);
+        dc.drawScaledBitmap(iconX, y, iconSize, iconSize, icon);
         dc.drawText(textX, y, font, stepsText, Graphics.TEXT_JUSTIFY_LEFT);
+    }
+
+    private function drawTopRightData(
+        dc as Dc,
+        floorsText as String,
+        icon as Graphics.BitmapType
+    ) as Void {
+        var font = Graphics.FONT_XTINY;
+        var iconX = faceWidth * 0.53;
+        var iconSize = Graphics.getFontHeight(font);
+        var textX = iconX + iconSize;
+        var y = faceHeight * 0.04;
+
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawScaledBitmap(iconX, y, iconSize, iconSize, icon);
+        dc.drawText(textX, y, font, floorsText, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawTime(dc as Dc) as Void {
@@ -187,19 +174,27 @@ class InfoCatView extends WatchUi.WatchFace {
         dc.drawText(minuteX, y, font, minutesText, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
-    private function drawTemperature(dc as Dc) as Void {
+    private function drawTemperature(dc as Dc, feelsLike as Boolean) as Void {
         var conditions = Weather.getCurrentConditions();
         var settings = System.getDeviceSettings();
         var temperatureText = "";
-        
-        if ((conditions != null) && (conditions.feelsLikeTemperature != null)) {
-            var temperature = conditions.feelsLikeTemperature.toFloat();
-            // regardless of set units temperature is stored as Celsius
-            if (settings.temperatureUnits == System.UNIT_STATUTE) {
-                // there we need to check if units are set to Fahrenheit and convert
-                temperature = (temperature * 9.0 / 5.0) + 32.0;
+
+        if (conditions != null) {
+            var temperatureValue;
+            if (feelsLike) {
+                temperatureValue = conditions.feelsLikeTemperature;
+            } else {
+                temperatureValue = conditions.temperature;
             }
-            temperatureText = temperature.format("%.0f") + "°";
+
+            if (temperatureValue != null) {
+                var temperature = temperatureValue.toFloat();
+                // Regardless of the selected units, temperature is stored as Celsius.
+                if (settings.temperatureUnits == System.UNIT_STATUTE) {
+                    temperature = (temperature * 9.0 / 5.0) + 32.0;
+                }
+                temperatureText = temperature.format("%.0f") + "°";
+            }
         }
 
         var x = faceWidth * 0.51;
