@@ -96,7 +96,7 @@ Cat themed Garmin watch face
 
 [Message Box](https://svgowl.com/icons/10602482/message-box) by Riyan Resdian
 
-[Pint Distance Fill](https://svgowl.com/icons/346204/pin-distance-fill) by Remix Design
+[Pin Distance Fill](https://svgowl.com/icons/346204/pin-distance-fill) by Remix Design
 
 [Stairs](https://svgowl.com/icons/10496171/stairs) by Gregor Cresnar
 

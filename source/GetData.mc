@@ -28,8 +28,7 @@ module GetData {
         return heartRateText;
     }
 
-    function getFloorsClimbed() as String {
-        var activityInfo = ActivityMonitor.getInfo();
+    function getFloorsClimbed(activityInfo as ActivityMonitor.Info) as String {
         var floorsText = "--";
 
         if ((activityInfo has :floorsClimbed) && (activityInfo.floorsClimbed != null)) {
@@ -39,8 +38,7 @@ module GetData {
         return floorsText;
     }
 
-    function getSteps() as String {
-        var activityInfo = ActivityMonitor.getInfo();
+    function getSteps(activityInfo as ActivityMonitor.Info) as String {
         var stepsText = "--";
 
         if ((activityInfo has :steps) && (activityInfo.steps != null)) {
@@ -50,8 +48,7 @@ module GetData {
         return stepsText;
     }
 
-    function getCaloriesBurned() as String {
-        var activityInfo = ActivityMonitor.getInfo();
+    function getCaloriesBurned(activityInfo as ActivityMonitor.Info) as String {
         var caloriesText = "--";
 
         if ((activityInfo has :calories) && (activityInfo.calories != null)) {
@@ -61,8 +58,7 @@ module GetData {
         return caloriesText;
     }
 
-    function getDistanceTraveled() as String {
-        var activityInfo = ActivityMonitor.getInfo();
+    function getDistanceTraveled(activityInfo as ActivityMonitor.Info) as String {
         if (!(activityInfo has :distance) || (activityInfo.distance == null)) {
             return "--";
         }
@@ -77,10 +73,20 @@ module GetData {
     }
 
     function getBatteryPercentage() as String {
-        return System.getSystemStats().battery.format("%.0f") + "%";
+        var systemStats = System.getSystemStats();
+        if (!(systemStats has :battery) || (systemStats.battery == null)) {
+            return "--";
+        }
+
+        return systemStats.battery.format("%.0f") + "%";
     }
 
     function getNotificationCount() as String {
-        return System.getDeviceSettings().notificationCount.toString();
+        var settings = System.getDeviceSettings();
+        if (!(settings has :notificationCount) || (settings.notificationCount == null)) {
+            return "--";
+        }
+
+        return settings.notificationCount.toString();
     }
 }

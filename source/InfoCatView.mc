@@ -1,4 +1,5 @@
 import Toybox.Application;
+import Toybox.ActivityMonitor;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -51,16 +52,17 @@ class InfoCatView extends WatchUi.WatchFace {
     // Update the view
     function onUpdate(dc as Dc) as Void {
         View.onUpdate(dc);
+        var activityInfo = ActivityMonitor.getInfo();
 
         drawBackground(dc);
         if (isFieldEnabled("TopLeftData")) {
             drawTopLeftData(dc, GetData.getHeartRate(), heart);
         }
-        if (isFieldEnabled("TopRightData")) {
-            drawTopRightData(dc, GetData.getFloorsClimbed(), stairs);
-        }
         if (isFieldEnabled("TopMiddleData")) {
-            drawTopMiddleData(dc, GetData.getSteps(), pawPrints);
+            drawTopMiddleData(dc, GetData.getSteps(activityInfo), pawPrints);
+        }
+        if (isFieldEnabled("TopRightData")) {
+            drawTopRightData(dc, GetData.getFloorsClimbed(activityInfo), stairs);
         }
         drawTime(dc);
         if (isFieldEnabled("Temperature")) {
