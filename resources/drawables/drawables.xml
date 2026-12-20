@@ -9,4 +9,5 @@
     <bitmap id="Fire" filename="fire.png" dithering="none" />
     <bitmap id="Distance" filename="distance.png" dithering="none" />
     <bitmap id="Battery" filename="battery.png" dithering="none" />
+    <bitmap id="Notifications" filename="Notifications.png" dithering="none" />
 </drawables>

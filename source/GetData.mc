@@ -79,4 +79,8 @@ module GetData {
     function getBatteryPercentage() as String {
         return System.getSystemStats().battery.format("%.0f") + "%";
     }
+
+    function getNotificationCount() as String {
+        return System.getDeviceSettings().notificationCount.toString();
+    }
 }
