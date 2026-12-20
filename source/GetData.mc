@@ -48,4 +48,15 @@ module GetData {
 
         return stepsText;
     }
+
+    function getCaloriesBurned() as String {
+        var activityInfo = ActivityMonitor.getInfo();
+        var caloriesText = "--";
+
+        if ((activityInfo has :calories) && (activityInfo.calories != null)) {
+            caloriesText = formatActivityCount(activityInfo.calories);
+        }
+
+        return caloriesText;
+    }
 }
