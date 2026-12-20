@@ -82,13 +82,19 @@ Cat themed Garmin watch face
 
 ### Icons from SVG Owl
 
-[Heart Disease](https://svgowl.com/icons/6401353/heart-disease) by Shmidt Sergey
+[Battery 50](https://svgowl.com/icons/464044/battery-50) by Mary Akveo
 
 [Cat 1](https://svgowl.com/icons/481277/cat-1) by Icooon Mono
 
 [Crescent Moon](https://svgowl.com/icons/10635939/crescent-moon) by Reza Nur
 
 [Dog Prints](https://svgowl.com/icons/9885864/dog-prints) by Solid Icon Co
+
+[Fire](https://svgowl.com/icons/6567845/fire) by Hea Poh Lin
+
+[Heart Disease](https://svgowl.com/icons/6401353/heart-disease) by Shmidt Sergey
+
+[Message Box](https://svgowl.com/icons/10602482/message-box) by Riyan Resdian
 
 [Pint Distance Fill](https://svgowl.com/icons/346204/pin-distance-fill) by Remix Design
 
