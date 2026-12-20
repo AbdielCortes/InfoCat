@@ -11,16 +11,28 @@ function isSettingEnabled(propertyKey as String) as Boolean {
     return setting as Lang.Boolean;
 }
 
-function getTopLeftDataType() as Number {
-    var setting = Application.Properties.getValue("TopLeftDataType");
+function getSelectedDataType(propertyKey as String) as Number {
+    var setting = Application.Properties.getValue(propertyKey);
     if ((setting == null) || !(setting instanceof Lang.Number)) {
+        if (propertyKey.equals("TopMiddleDataType")) {
+            return 6;
+        } else if (propertyKey.equals("TopRightDataType")) {
+            return 3;
+        }
+
         return 0;
     }
 
     return setting as Lang.Number;
 }
 
-function getTopLeftDataTypeLabel(dataType as Number) {
+function isDataTypeProperty(propertyKey as String) as Boolean {
+    return propertyKey.equals("TopLeftDataType") ||
+        propertyKey.equals("TopMiddleDataType") ||
+        propertyKey.equals("TopRightDataType");
+}
+
+function getDataTypeLabel(dataType as Number) {
     if (dataType == 0) {
         return Rez.Strings.BatteryPercentage;
     } else if (dataType == 1) {
@@ -43,6 +55,8 @@ function getTopLeftDataTypeLabel(dataType as Number) {
 class InfoCatSettingsMenu extends WatchUi.Menu2 {
     private var temperatureTypeItem as WatchUi.MenuItem;
     private var topLeftDataTypeItem as WatchUi.MenuItem;
+    private var topMiddleDataTypeItem as WatchUi.MenuItem;
+    private var topRightDataTypeItem as WatchUi.MenuItem;
 
     function initialize() {
         Menu2.initialize({:title => Rez.Strings.AppName});
@@ -54,7 +68,7 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
         ));
         topLeftDataTypeItem = new MenuItem(
             Rez.Strings.TopLeftDataType,
-            getTopLeftDataTypeLabel(getTopLeftDataType()),
+            getDataTypeLabel(getSelectedDataType("TopLeftDataType")),
             "TopLeftDataType",
             {}
         );
@@ -65,12 +79,26 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
             "TopMiddleData",
             {}
         ));
+        topMiddleDataTypeItem = new MenuItem(
+            Rez.Strings.TopMiddleDataType,
+            getDataTypeLabel(getSelectedDataType("TopMiddleDataType")),
+            "TopMiddleDataType",
+            {}
+        );
+        addItem(topMiddleDataTypeItem);
         addItem(new MenuItem(
             Rez.Strings.TopRightData,
             getToggleLabel("TopRightData"),
             "TopRightData",
             {}
         ));
+        topRightDataTypeItem = new MenuItem(
+            Rez.Strings.TopRightDataType,
+            getDataTypeLabel(getSelectedDataType("TopRightDataType")),
+            "TopRightDataType",
+            {}
+        );
+        addItem(topRightDataTypeItem);
         addItem(new MenuItem(
             Rez.Strings.Temperature,
             getToggleLabel("Temperature"),
@@ -104,8 +132,15 @@ class InfoCatSettingsMenu extends WatchUi.Menu2 {
         );
     }
 
-    function setTopLeftDataTypeLabel(dataType as Number) as Void {
-        topLeftDataTypeItem.setSubLabel(getTopLeftDataTypeLabel(dataType));
+    function setDataTypeLabel(propertyKey as String, dataType as Number) as Void {
+        var label = getDataTypeLabel(dataType);
+        if (propertyKey.equals("TopLeftDataType")) {
+            topLeftDataTypeItem.setSubLabel(label);
+        } else if (propertyKey.equals("TopMiddleDataType")) {
+            topMiddleDataTypeItem.setSubLabel(label);
+        } else if (propertyKey.equals("TopRightDataType")) {
+            topRightDataTypeItem.setSubLabel(label);
+        }
     }
 
     private function getToggleLabel(propertyKey as String) {
@@ -127,11 +162,11 @@ class InfoCatSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
 
     function onSelect(item) {
         var propertyKey = item.getId() as String;
-        if (propertyKey.equals("TopLeftDataType")) {
-            var menu = new TopLeftDataTypeMenu(getTopLeftDataType());
+        if (isDataTypeProperty(propertyKey)) {
+            var menu = new DataTypeMenu(getSelectedDataType(propertyKey));
             WatchUi.pushView(
                 menu,
-                new TopLeftDataTypeMenuDelegate(settingsMenu),
+                new DataTypeMenuDelegate(settingsMenu, propertyKey),
                 WatchUi.SLIDE_UP
             );
             return;
@@ -152,9 +187,9 @@ class InfoCatSettingsMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 }
 
-class TopLeftDataTypeMenu extends WatchUi.Menu2 {
+class DataTypeMenu extends WatchUi.Menu2 {
     function initialize(dataType as Number) {
-        Menu2.initialize({:title => Rez.Strings.TopLeftDataType});
+        Menu2.initialize({:title => Rez.Strings.SelectMetric});
         addItem(new MenuItem(
             Rez.Strings.BatteryPercentage,
             dataType == 0 ? Rez.Strings.Selected : null,
@@ -200,20 +235,22 @@ class TopLeftDataTypeMenu extends WatchUi.Menu2 {
     }
 }
 
-class TopLeftDataTypeMenuDelegate extends WatchUi.Menu2InputDelegate {
+class DataTypeMenuDelegate extends WatchUi.Menu2InputDelegate {
     private var settingsMenu as InfoCatSettingsMenu;
+    private var propertyKey as String;
 
-    function initialize(menu as InfoCatSettingsMenu) {
+    function initialize(menu as InfoCatSettingsMenu, key as String) {
         settingsMenu = menu;
+        propertyKey = key;
         Menu2InputDelegate.initialize();
     }
 
     function onSelect(item) {
         var dataType = item.getId() as Number;
 
-        Application.Properties.setValue("TopLeftDataType", dataType);
+        Application.Properties.setValue(propertyKey, dataType);
         WatchUi.requestUpdate();
-        settingsMenu.setTopLeftDataTypeLabel(dataType);
+        settingsMenu.setDataTypeLabel(propertyKey, dataType);
         WatchUi.popView(WatchUi.SLIDE_DOWN);
     }
 

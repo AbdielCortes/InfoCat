@@ -10,7 +10,10 @@
     <string id="NotificationCount">Contagem de notificações</string>
     <string id="Steps">Passos</string>
     <string id="TopMiddleData">Dados topo centro</string>
+    <string id="TopMiddleDataType">Métrica superior central</string>
     <string id="TopRightData">Dados topo dir.</string>
+    <string id="TopRightDataType">Métrica superior direita</string>
+    <string id="SelectMetric">Selecionar métrica</string>
     <string id="Temperature">Temperatura</string>
     <string id="TemperatureType">Tipo de temperatura</string>
     <string id="FeelsLike">Sensação térmica</string>

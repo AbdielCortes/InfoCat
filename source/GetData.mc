@@ -90,7 +90,7 @@ module GetData {
         return stepsText;
     }
 
-    function getTopLeftData(dataType as Number, activityInfo as ActivityMonitor.Info) as String {
+    function getData(dataType as Number, activityInfo as ActivityMonitor.Info) as String {
         if (dataType == 0) {
             return getBatteryPercentage();
         } else if (dataType == 1) {

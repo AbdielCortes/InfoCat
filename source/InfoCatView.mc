@@ -56,18 +56,28 @@ class InfoCatView extends WatchUi.WatchFace {
 
         drawBackground(dc);
         if (isFieldEnabled("TopLeftData")) {
-            var topLeftDataType = getTopLeftDataType();
+            var topLeftDataType = getSelectedDataType("TopLeftDataType");
             drawTopLeftData(
                 dc,
-                GetData.getTopLeftData(topLeftDataType, activityInfo),
-                getTopLeftDataIcon(topLeftDataType)
+                GetData.getData(topLeftDataType, activityInfo),
+                getDataIcon(topLeftDataType)
             );
         }
         if (isFieldEnabled("TopMiddleData")) {
-            drawTopMiddleData(dc, GetData.getSteps(activityInfo), pawPrints);
+            var topMiddleDataType = getSelectedDataType("TopMiddleDataType");
+            drawTopMiddleData(
+                dc,
+                GetData.getData(topMiddleDataType, activityInfo),
+                getDataIcon(topMiddleDataType)
+            );
         }
         if (isFieldEnabled("TopRightData")) {
-            drawTopRightData(dc, GetData.getFloorsClimbed(activityInfo), stairs);
+            var topRightDataType = getSelectedDataType("TopRightDataType");
+            drawTopRightData(
+                dc,
+                GetData.getData(topRightDataType, activityInfo),
+                getDataIcon(topRightDataType)
+            );
         }
         drawTime(dc);
         if (isFieldEnabled("Temperature")) {
@@ -90,16 +100,7 @@ class InfoCatView extends WatchUi.WatchFace {
         return setting as Lang.Boolean;
     }
 
-    private function getTopLeftDataType() as Number {
-        var setting = Application.Properties.getValue("TopLeftDataType");
-        if ((setting == null) || !(setting instanceof Lang.Number)) {
-            return 0;
-        }
-
-        return setting as Lang.Number;
-    }
-
-    private function getTopLeftDataIcon(dataType as Number) as Graphics.BitmapType {
+    private function getDataIcon(dataType as Number) as Graphics.BitmapType {
         if (dataType == 0) {
             return battery;
         } else if (dataType == 1) {
@@ -139,7 +140,7 @@ class InfoCatView extends WatchUi.WatchFace {
 
     private function drawTopLeftData(
         dc as Dc,
-        heartRateText as String,
+        dataText as String,
         icon as Graphics.BitmapType
     ) as Void {
         var font = Graphics.FONT_XTINY;
@@ -150,29 +151,29 @@ class InfoCatView extends WatchUi.WatchFace {
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawScaledBitmap(iconX, y, iconSize, iconSize, icon);
-        dc.drawText(textX, y, font, heartRateText, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(textX, y, font, dataText, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawTopMiddleData(
         dc as Dc,
-        stepsText as String,
+        dataText as String,
         icon as Graphics.BitmapType
     ) as Void {
         var font = Graphics.FONT_XTINY;
         var iconSize = Graphics.getFontHeight(font);
-        var textWidth = dc.getTextDimensions(stepsText, font)[0];
+        var textWidth = dc.getTextDimensions(dataText, font)[0];
         var iconX = ((faceWidth - (iconSize + textWidth)) / 2) - (faceWidth * 0.003);
         var textX = iconX + iconSize;
         var y = faceHeight * 0.11;
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawScaledBitmap(iconX, y, iconSize, iconSize, icon);
-        dc.drawText(textX, y, font, stepsText, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(textX, y, font, dataText, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawTopRightData(
         dc as Dc,
-        floorsText as String,
+        dataText as String,
         icon as Graphics.BitmapType
     ) as Void {
         var font = Graphics.FONT_XTINY;
@@ -183,7 +184,7 @@ class InfoCatView extends WatchUi.WatchFace {
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawScaledBitmap(iconX, y, iconSize, iconSize, icon);
-        dc.drawText(textX, y, font, floorsText, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(textX, y, font, dataText, Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     private function drawTime(dc as Dc) as Void {

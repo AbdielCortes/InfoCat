@@ -10,7 +10,10 @@
     <string id="NotificationCount">Notification count</string>
     <string id="Steps">Steps</string>
     <string id="TopMiddleData">Top middle data</string>
+    <string id="TopMiddleDataType">Top-middle metric</string>
     <string id="TopRightData">Top right data</string>
+    <string id="TopRightDataType">Top-right metric</string>
+    <string id="SelectMetric">Select metric</string>
     <string id="Temperature">Temperature</string>
     <string id="TemperatureType">Temperature type</string>
     <string id="FeelsLike">Feels like</string>
