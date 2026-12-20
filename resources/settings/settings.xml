@@ -11,6 +11,9 @@
     <setting propertyKey="@Properties.Temperature" title="@Strings.Temperature">
         <settingConfig type="boolean" required="true"/>
     </setting>
+    <setting propertyKey="@Properties.FeelsLike" title="@Strings.FeelsLike">
+        <settingConfig type="boolean" required="true"/>
+    </setting>
     <setting propertyKey="@Properties.ProgressBar" title="@Strings.ProgressBar">
         <settingConfig type="boolean" required="true"/>
     </setting>

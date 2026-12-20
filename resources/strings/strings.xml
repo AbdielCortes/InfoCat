@@ -4,6 +4,10 @@
     <string id="TopMiddleData">Top middle data</string>
     <string id="TopRightData">Top right data</string>
     <string id="Temperature">Temperature</string>
+    <string id="TemperatureType">Temperature type</string>
+    <string id="FeelsLike">Feels like</string>
+    <string id="ActualTemperature">Actual</string>
+    <string id="Selected">Selected</string>
     <string id="ProgressBar">Progress bar</string>
     <string id="Date">Date</string>
     <string id="On">On</string>
