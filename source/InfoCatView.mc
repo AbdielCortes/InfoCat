@@ -64,7 +64,7 @@ class InfoCatView extends WatchUi.WatchFace {
         }
         drawTime(dc);
         if (isFieldEnabled("Temperature")) {
-            drawTemperature(dc);
+            drawTemperature(dc, true);
         }
         if (isFieldEnabled("Date")) {
             drawDate(dc);
@@ -172,19 +172,27 @@ class InfoCatView extends WatchUi.WatchFace {
         dc.drawText(minuteX, y, font, minutesText, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
-    private function drawTemperature(dc as Dc) as Void {
+    private function drawTemperature(dc as Dc, feelsLike as Boolean) as Void {
         var conditions = Weather.getCurrentConditions();
         var settings = System.getDeviceSettings();
         var temperatureText = "";
-        
-        if ((conditions != null) && (conditions.feelsLikeTemperature != null)) {
-            var temperature = conditions.feelsLikeTemperature.toFloat();
-            // regardless of set units temperature is stored as Celsius
-            if (settings.temperatureUnits == System.UNIT_STATUTE) {
-                // there we need to check if units are set to Fahrenheit and convert
-                temperature = (temperature * 9.0 / 5.0) + 32.0;
+
+        if (conditions != null) {
+            var temperatureValue;
+            if (feelsLike) {
+                temperatureValue = conditions.feelsLikeTemperature;
+            } else {
+                temperatureValue = conditions.temperature;
             }
-            temperatureText = temperature.format("%.0f") + "°";
+
+            if (temperatureValue != null) {
+                var temperature = temperatureValue.toFloat();
+                // Regardless of the selected units, temperature is stored as Celsius.
+                if (settings.temperatureUnits == System.UNIT_STATUTE) {
+                    temperature = (temperature * 9.0 / 5.0) + 32.0;
+                }
+                temperatureText = temperature.format("%.0f") + "°";
+            }
         }
 
         var x = faceWidth * 0.51;
