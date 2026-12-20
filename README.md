@@ -41,14 +41,14 @@ By default shows:
 - Day of the week
 - Day of the month
   
-Alternatively, lets you chose to not display anything on tongue
+Alternatively, lets you choose to not display anything on tongue
 
 #### Bottom
 
 By default shows:
 - Progress bar from sunrise to sunset; shows how much daylight you have left
 
-Alternatively, lets you chose to not display anything
+Alternatively, lets you choose to not display anything
 
 ## Supported Devices
 
